@@ -132,6 +132,7 @@ model ImportLog {
   notesFound          Int       @default(0)
   checklistItemsFound Int       @default(0)
   prelimsNotesFound   Int       @default(0)
+  revisionNotesFound  Int       @default(0)
   message             String?
 }
 
@@ -213,6 +214,35 @@ model ChecklistItem {
   @@index([fileId])
 }
 
+// --- MPPSC 2027 Prelims revision notes (mppsc-syllabus/2027-notes/) ---
+// PYQ-driven, one Markdown note per "must-cover" topic, grouped by Prelims
+// unit (unit-NN-<slug> folders). Two levels (unit -> note) with read tracking.
+model RevisionUnit {
+  id         Int            @id @default(autoincrement())
+  code       String         @unique
+  name       String
+  orderIndex Int
+  notes      RevisionNote[]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+}
+
+model RevisionNote {
+  id         Int          @id @default(autoincrement())
+  unitId     Int
+  unit       RevisionUnit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  title      String
+  sourceFile String       @unique
+  content    String
+  orderIndex Int
+  isRead     Boolean      @default(false)
+  readAt     DateTime?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  @@index([unitId])
+}
+
 // --- Fact-based MPPSC Prelims content notes (mppsc-syllabus/prelims-notes/) ---
 // One deep, NCERT-primary-sourced Markdown note per numbered item in the
 // corresponding mppsc-syllabus/prelims/ checklist file. Structurally mirrors
@@ -259,4 +289,33 @@ model PrelimsNoteFile {
   updatedAt  DateTime         @updatedAt
 
   @@index([topicId])
+}
+
+// --- Reference documents: Mains syllabus, 2027 syllabus/topics, previous-year papers & analysis ---
+// Markdown docs are rendered in-app; PDFs are streamed from the mounted content folder.
+model ReferenceGroup {
+  id         Int            @id @default(autoincrement())
+  code       String         @unique
+  name       String
+  orderIndex Int
+  docs       ReferenceDoc[]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+}
+
+model ReferenceDoc {
+  id         Int            @id @default(autoincrement())
+  groupId    Int
+  group      ReferenceGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  title      String
+  kind       String // "md" | "pdf"
+  sourceFile String         @unique
+  content    String         @default("")
+  orderIndex Int
+  isRead     Boolean        @default(false)
+  readAt     DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  @@index([groupId])
 }

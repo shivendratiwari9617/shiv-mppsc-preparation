@@ -19,6 +19,8 @@ const CATEGORY_NAMES: Record<string, string> = {
   '07': 'बुनियादी कंप्यूटर ज्ञान',
   '08': 'तकनीकी पेपर — मैकेनिकल इंजीनियरिंग',
   '09': 'Additional Gaps in Covered Units',
+  '10': 'मैकेनिकल तकनीकी नोट्स (फॉर्मूला शीट)',
+  '11': 'IT, सॉफ्टवेयर एवं कंप्यूटर तकनीकी नोट्स',
 };
 
 function humanizeSlug(slug: string): string {

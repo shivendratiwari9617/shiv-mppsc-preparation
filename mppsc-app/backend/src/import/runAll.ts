@@ -3,6 +3,8 @@ import { runChecklistImport } from './importChecklist';
 import { runImport } from './importContent';
 import { runNotesImport } from './importNotes';
 import { runPrelimsNotesImport } from './importPrelimsNotes';
+import { runReferenceDocsImport } from './importReferenceDocs';
+import { runRevisionNotesImport } from './importRevisionNotes';
 
 export interface FullImportResult {
   unitsFound: number;
@@ -11,20 +13,24 @@ export interface FullImportResult {
   notesFound: number;
   checklistItemsFound: number;
   prelimsNotesFound: number;
+  revisionNotesFound: number;
+  referenceDocsFound: number;
   errors: string[];
 }
 
 /**
- * Runs all four content importers — MCQ practice content, MPESB study notes,
- * the full MPPSC syllabus checklist, and the fact-based Prelims content
- * notes — so a single "Import" action keeps everything in the app in sync
- * with the repo.
+ * Runs all five content importers — MCQ practice content, MPESB study notes,
+ * the full MPPSC syllabus checklist, the fact-based Prelims content notes and
+ * the MPPSC 2027 revision notes — so a single "Import" action keeps everything
+ * in the app in sync with the repo.
  */
 export async function runFullImport(): Promise<FullImportResult> {
   const mcq = await runImport();
   const notes = await runNotesImport();
   const checklist = await runChecklistImport();
   const prelimsNotes = await runPrelimsNotesImport();
+  const revisionNotes = await runRevisionNotesImport();
+  const referenceDocs = await runReferenceDocsImport();
 
   return {
     unitsFound: mcq.unitsFound,
@@ -33,7 +39,9 @@ export async function runFullImport(): Promise<FullImportResult> {
     notesFound: notes.notesFound,
     checklistItemsFound: checklist.itemsFound,
     prelimsNotesFound: prelimsNotes.notesFound,
-    errors: [...mcq.errors, ...notes.errors, ...checklist.errors, ...prelimsNotes.errors],
+    revisionNotesFound: revisionNotes.notesFound,
+    referenceDocsFound: referenceDocs.docsFound,
+    errors: [...mcq.errors, ...notes.errors, ...checklist.errors, ...prelimsNotes.errors, ...revisionNotes.errors, ...referenceDocs.errors],
   };
 }
 
@@ -52,6 +60,7 @@ export async function runFullImportLogged(): Promise<{ logId: number } & FullImp
         notesFound: result.notesFound,
         checklistItemsFound: result.checklistItemsFound,
         prelimsNotesFound: result.prelimsNotesFound,
+        revisionNotesFound: result.revisionNotesFound,
         message: result.errors.length
           ? `${result.errors.length} warning(s). ${result.errors.slice(0, 20).join(' | ')}`
           : null,

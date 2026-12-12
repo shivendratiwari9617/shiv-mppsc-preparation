@@ -60,7 +60,8 @@ export default function HomePage() {
     onSuccess: (data: any) => {
       setImportLog(
         `Imported ${data.unitsFound} units, ${data.topicsFound} topics, ${data.questionsFound} questions, ` +
-          `${data.notesFound} MPESB notes, ${data.checklistItemsFound} checklist items, ${data.prelimsNotesFound} Prelims notes.` +
+          `${data.notesFound} MPESB notes, ${data.checklistItemsFound} checklist items, ${data.prelimsNotesFound} Prelims notes, ` +
+          `${data.revisionNotesFound} 2027 revision notes.` +
           (data.errors?.length ? ` (${data.errors.length} warnings)` : '')
       );
       queryClient.invalidateQueries({ queryKey: ['stats'] });
@@ -68,6 +69,7 @@ export default function HomePage() {
       queryClient.invalidateQueries({ queryKey: ['notes'] });
       queryClient.invalidateQueries({ queryKey: ['checklist'] });
       queryClient.invalidateQueries({ queryKey: ['prelims-notes'] });
+      queryClient.invalidateQueries({ queryKey: ['revision-notes'] });
     },
   });
 
@@ -90,7 +92,7 @@ export default function HomePage() {
           <h2 className="text-lg font-bold">No content imported yet</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
             Click below to scan the mounted content folder and import all units/topics/questions, MPESB study notes,
-            the full MPPSC syllabus checklist, and the fact-based Prelims notes into the database.
+            the full MPPSC syllabus checklist, the fact-based Prelims notes, and the 2027 revision notes into the database.
           </p>
           <button className="btn-primary" disabled={importMutation.isPending} onClick={() => importMutation.mutate()}>
             {importMutation.isPending ? 'Importing… this can take a minute' : 'Import Content'}

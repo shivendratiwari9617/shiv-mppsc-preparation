@@ -16,6 +16,12 @@ import PrelimsNotesPage from './pages/PrelimsNotesPage';
 import PrelimsNoteTopicPage from './pages/PrelimsNoteTopicPage';
 import PrelimsNoteUnitPage from './pages/PrelimsNoteUnitPage';
 import ResultsPage from './pages/ResultsPage';
+import RevisionNotePage from './pages/RevisionNotePage';
+import ReferenceDocPage from './pages/ReferenceDocPage';
+import ReferenceGroupPage from './pages/ReferenceGroupPage';
+import ReferencePage from './pages/ReferencePage';
+import RevisionNotesPage from './pages/RevisionNotesPage';
+import RevisionUnitPage from './pages/RevisionUnitPage';
 import SearchPage from './pages/SearchPage';
 import SettingsPage from './pages/SettingsPage';
 import StatsPage from './pages/StatsPage';
@@ -47,6 +53,12 @@ export default function App() {
         <Route path="/prelims-notes/units/:id" element={<PrelimsNoteUnitPage />} />
         <Route path="/prelims-notes/topics/:id" element={<PrelimsNoteTopicPage />} />
         <Route path="/prelims-notes/files/:id" element={<PrelimsNoteFilePage />} />
+        <Route path="/revision-notes" element={<RevisionNotesPage />} />
+        <Route path="/revision-notes/units/:id" element={<RevisionUnitPage />} />
+        <Route path="/revision-notes/notes/:id" element={<RevisionNotePage />} />
+        <Route path="/reference" element={<ReferencePage />} />
+        <Route path="/reference/groups/:id" element={<ReferenceGroupPage />} />
+        <Route path="/reference/docs/:id" element={<ReferenceDocPage />} />
         <Route path="*" element={<div className="text-center py-20 text-slate-500">Page not found.</div>} />
       </Route>
     </Routes>
