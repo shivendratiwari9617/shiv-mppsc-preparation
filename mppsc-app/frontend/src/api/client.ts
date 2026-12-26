@@ -126,7 +126,7 @@ export interface DailyStatRow {
   goalMet: boolean;
 }
 
-// --- MPSI study notes ---
+// --- MPESB study notes ---
 
 export interface NoteCategorySummary {
   id: number;
@@ -238,6 +238,72 @@ export interface PrelimsNoteFileDetail {
   content: string;
   isRead: boolean;
   topic: { id: number; title: string; unit: { id: number; name: string } };
+  prev: { id: number; title: string } | null;
+  next: { id: number; title: string } | null;
+}
+
+// --- MPPSC 2027 revision notes ---
+
+export interface RevisionUnitSummary {
+  id: number;
+  code: string;
+  name: string;
+  noteCount: number;
+  readCount: number;
+}
+
+export interface RevisionNoteSummary {
+  id: number;
+  title: string;
+  orderIndex: number;
+  isRead: boolean;
+}
+
+export interface RevisionUnitDetail {
+  unit: { id: number; code: string; name: string };
+  notes: RevisionNoteSummary[];
+}
+
+export interface RevisionNoteDetail {
+  id: number;
+  title: string;
+  content: string;
+  isRead: boolean;
+  unit: { id: number; name: string };
+  prev: { id: number; title: string } | null;
+  next: { id: number; title: string } | null;
+}
+
+// --- Reference documents (Mains syllabus, 2027 topics, PYQ papers) ---
+
+export interface ReferenceGroupSummary {
+  id: number;
+  code: string;
+  name: string;
+  docCount: number;
+  readCount: number;
+}
+
+export interface ReferenceDocSummary {
+  id: number;
+  title: string;
+  kind: 'md' | 'pdf';
+  orderIndex: number;
+  isRead: boolean;
+}
+
+export interface ReferenceGroupDetail {
+  group: { id: number; code: string; name: string };
+  docs: ReferenceDocSummary[];
+}
+
+export interface ReferenceDocDetail {
+  id: number;
+  title: string;
+  kind: 'md' | 'pdf';
+  content: string;
+  isRead: boolean;
+  group: { id: number; name: string };
   prev: { id: number; title: string } | null;
   next: { id: number; title: string } | null;
 }

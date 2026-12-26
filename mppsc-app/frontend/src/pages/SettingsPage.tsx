@@ -17,6 +17,7 @@ interface ImportLog {
   notesFound: number;
   checklistItemsFound: number;
   prelimsNotesFound: number;
+  revisionNotesFound: number;
   message: string | null;
 }
 
@@ -48,6 +49,7 @@ export default function SettingsPage() {
       queryClient.invalidateQueries({ queryKey: ['notes'] });
       queryClient.invalidateQueries({ queryKey: ['checklist'] });
       queryClient.invalidateQueries({ queryKey: ['prelims-notes'] });
+      queryClient.invalidateQueries({ queryKey: ['revision-notes'] });
     },
   });
 
@@ -90,14 +92,15 @@ export default function SettingsPage() {
       <div className="card p-5 space-y-3">
         <h2 className="font-bold">Content Import</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Scans the mounted content folder and (re)imports all units/topics/questions, MPSI study notes, the full
-          MPPSC syllabus checklist, and the fact-based Prelims notes. Safe to re-run — existing progress is preserved.
+          Scans the mounted content folder and (re)imports all units/topics/questions, MPESB study notes, the full
+          MPPSC syllabus checklist, the fact-based Prelims notes, and the 2027 revision notes. Safe to re-run — existing progress is preserved.
         </p>
         {lastImport && (
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Last run: {new Date(lastImport.startedAt).toLocaleString()} — {lastImport.status} — {lastImport.unitsFound} units,{' '}
             {lastImport.topicsFound} topics, {lastImport.questionsFound} questions, {lastImport.notesFound} notes,{' '}
-            {lastImport.checklistItemsFound} checklist items, {lastImport.prelimsNotesFound} Prelims notes
+            {lastImport.checklistItemsFound} checklist items, {lastImport.prelimsNotesFound} Prelims notes,{' '}
+            {lastImport.revisionNotesFound} 2027 notes
             {lastImport.message ? ` — ${lastImport.message}` : ''}
           </p>
         )}

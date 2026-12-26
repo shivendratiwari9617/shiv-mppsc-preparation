@@ -9,6 +9,8 @@ async function main() {
   console.log(`Questions saved:   ${result.questionsFound}`);
   console.log(`Notes imported:    ${result.notesFound}`);
   console.log(`Checklist items:   ${result.checklistItemsFound}`);
+  console.log(`Revision notes:    ${result.revisionNotesFound}`);
+  console.log(`Reference docs:    ${result.referenceDocsFound}`);
   if (result.errors.length) {
     console.log(`Warnings (${result.errors.length}):`);
     for (const e of result.errors.slice(0, 50)) console.log(' -', e);

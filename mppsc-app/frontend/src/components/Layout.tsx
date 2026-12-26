@@ -5,9 +5,11 @@ import { useDarkMode } from '../hooks/useDarkMode';
 const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/mock', label: 'Mock Test' },
-  { to: '/notes', label: 'MPSI Notes' },
+  { to: '/notes', label: 'MPESB Notes' },
   { to: '/checklist', label: 'Syllabus Checklist' },
   { to: '/prelims-notes', label: 'Prelims Notes' },
+  { to: '/revision-notes', label: '2027 Notes' },
+  { to: '/reference', label: 'Reference & PYQ' },
   { to: '/review/wrong', label: 'Wrong Answers' },
   { to: '/review/due', label: 'Revision Due' },
   { to: '/bookmarks', label: 'Bookmarks' },
